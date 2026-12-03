@@ -58,11 +58,21 @@ kotlin {
 
     android {
         namespace = "dev.yuyuyuyuyu.mycomposables.library"
-        compileSdk =
-            providers
-                .gradleProperty("sdk.compile")
-                .get()
-                .toInt()
+        compileSdk {
+            version =
+                release(
+                    providers
+                        .gradleProperty("sdk.compile")
+                        .get()
+                        .toInt(),
+                ) {
+                    minorApiLevel =
+                        providers
+                            .gradleProperty("sdk.compile.minor")
+                            .get()
+                            .toInt()
+                }
+        }
         minSdk =
             providers
                 .gradleProperty("sdk.min")
