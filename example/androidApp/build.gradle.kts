@@ -46,12 +46,14 @@ android {
     compileSdk {
         version =
             release(
-                libs.versions.android.compileSdk
+                providers
+                    .gradleProperty("sdk.compile")
                     .get()
                     .toInt(),
             ) {
                 minorApiLevel =
-                    libs.versions.android.compileSdkMinor
+                    providers
+                        .gradleProperty("sdk.compile.minor")
                         .get()
                         .toInt()
             }
@@ -60,11 +62,13 @@ android {
     defaultConfig {
         applicationId = "dev.yuyuyuyuyu.mycomposables.example"
         minSdk =
-            libs.versions.android.minSdk
+            providers
+                .gradleProperty("sdk.min")
                 .get()
                 .toInt()
         targetSdk =
-            libs.versions.android.targetSdk
+            providers
+                .gradleProperty("sdk.target")
                 .get()
                 .toInt()
         versionCode = 1

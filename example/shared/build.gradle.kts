@@ -54,18 +54,21 @@ kotlin {
         compileSdk {
             version =
                 release(
-                    libs.versions.android.compileSdk
+                    providers
+                        .gradleProperty("sdk.compile")
                         .get()
                         .toInt(),
                 ) {
                     minorApiLevel =
-                        libs.versions.android.compileSdkMinor
+                        providers
+                            .gradleProperty("sdk.compile.minor")
                             .get()
                             .toInt()
                 }
         }
         minSdk =
-            libs.versions.android.minSdk
+            providers
+                .gradleProperty("sdk.min")
                 .get()
                 .toInt()
         compilerOptions {
