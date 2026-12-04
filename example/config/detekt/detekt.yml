@@ -1,0 +1,6 @@
+complexity:
+  LongParameterList:
+    ignoreDefaultParameters: true
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ["Composable"]
