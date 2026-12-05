@@ -12,30 +12,6 @@ plugins {
     alias(libs.plugins.versionCatalogUpdate)
 }
 
-val composeVersion = libs.versions.composeMultiplatform.get()
-val composeGroups =
-    setOf(
-        "org.jetbrains.compose.animation",
-        "org.jetbrains.compose.components",
-        "org.jetbrains.compose.foundation",
-        "org.jetbrains.compose.material",
-        "org.jetbrains.compose.runtime",
-        "org.jetbrains.compose.ui",
-    )
-
-allprojects {
-    val guardedGroups = composeGroups
-    val newerThanCompose = "($composeVersion,)"
-
-    dependencies.components.all {
-        allVariants {
-            withDependencies {
-                filter { it.group in guardedGroups }.forEach { it.version { reject(newerThanCompose) } }
-            }
-        }
-    }
-}
-
 ktlint {
     version = libs.versions.ktlintCli.get()
 }
