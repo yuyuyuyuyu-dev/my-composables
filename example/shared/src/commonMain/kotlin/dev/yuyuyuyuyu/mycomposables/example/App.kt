@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mikepenz.aboutlibraries.ui.compose.produceLibraries
+import dev.yuyuyuyuyu.mycomposables.LittleDivaTheme
 import dev.yuyuyuyuyu.mycomposables.MyMaterialTheme
 import dev.yuyuyuyuyu.mycomposables.MyScaffold
 import dev.yuyuyuyuyu.mycomposables.SimpleTopAppBar
@@ -38,6 +39,13 @@ fun App(
     var navigateBackIsPossible by rememberSaveable { mutableStateOf(true) }
     var sourceCodeEntryIsShown by rememberSaveable { mutableStateOf(true) }
     var lastClickedButton by rememberSaveable { mutableStateOf("none") }
+    var littleDivaThemeIsUsed by rememberSaveable { mutableStateOf(false) }
+    val appliedTheme: @Composable (content: @Composable () -> Unit) -> Unit =
+        if (littleDivaThemeIsUsed) {
+            { LittleDivaTheme(it) }
+        } else {
+            theme
+        }
 
     // The list is generated for this module by the AboutLibraries Gradle plugin,
     // so it describes the sample's own dependencies.
@@ -45,7 +53,7 @@ fun App(
         Res.readBytes("files/aboutlibraries.json").decodeToString()
     }
 
-    theme {
+    appliedTheme {
         // Both labels are left at their defaults here. The bar in the content
         // passes its own.
         MyScaffold(
@@ -74,6 +82,11 @@ fun App(
                     label = "onSourceCodeButtonClick is set",
                     checked = sourceCodeEntryIsShown,
                     onCheckedChange = { sourceCodeEntryIsShown = it },
+                )
+                Toggle(
+                    label = "LittleDivaTheme",
+                    checked = littleDivaThemeIsUsed,
+                    onCheckedChange = { littleDivaThemeIsUsed = it },
                 )
                 platformToggles()
             }
