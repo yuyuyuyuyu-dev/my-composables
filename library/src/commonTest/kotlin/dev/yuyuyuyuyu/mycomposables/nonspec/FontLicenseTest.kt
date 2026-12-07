@@ -40,4 +40,15 @@ class FontLicenseTest {
             assertTrue(license.contains("Copyright 2021 The Zen Maru Gothic Project Authors"))
             assertTrue(license.contains("SIL OPEN FONT LICENSE Version 1.1"))
         }
+
+    @Test
+    fun `should ship the Kaisei Decol copyright notice and the SIL Open Font License with the font`() =
+        runComposeUiTest {
+            // Act
+            val license = Res.readBytes("files/licenses/KaiseiDecol/OFL.txt").decodeToString()
+
+            // Assert
+            assertTrue(license.contains("Copyright 2020 The Kaisei Project Authors"))
+            assertTrue(license.contains("SIL OPEN FONT LICENSE Version 1.1"))
+        }
 }

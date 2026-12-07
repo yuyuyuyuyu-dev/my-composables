@@ -10,6 +10,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.yuyuyuyuyu.mycomposables.generated.resources.KaiseiDecol_Medium
 import dev.yuyuyuyuyu.mycomposables.generated.resources.KiwiMaru_Medium
 import dev.yuyuyuyuyu.mycomposables.generated.resources.Res
 import dev.yuyuyuyuyu.mycomposables.generated.resources.ZenMaruGothic_Bold
@@ -27,7 +28,7 @@ fun LittleDivaTheme(content: @Composable () -> Unit) {
                 headingFontFamily =
                     FontFamily(
                         Font(
-                            resource = Res.font.KiwiMaru_Medium,
+                            resource = if (isDark) Res.font.KaiseiDecol_Medium else Res.font.KiwiMaru_Medium,
                             weight = FontWeight.Medium,
                         ),
                     ),
