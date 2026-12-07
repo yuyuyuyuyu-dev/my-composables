@@ -27,15 +27,21 @@ fun LittleDivaTheme(content: @Composable () -> Unit) {
             littleDivaTypography(
                 headingFontFamily =
                     FontFamily(
-                        Font(
-                            resource = if (isDark) Res.font.KaiseiDecol_Medium else Res.font.KiwiMaru_Medium,
-                            weight = FontWeight.Medium,
-                        ),
+                        fonts =
+                            listOf(
+                                Font(
+                                    resource = if (isDark) Res.font.KaiseiDecol_Medium else Res.font.KiwiMaru_Medium,
+                                    weight = FontWeight.Medium,
+                                ),
+                            ),
                     ),
                 bodyFontFamily =
                     FontFamily(
-                        Font(resource = Res.font.ZenMaruGothic_Regular, weight = FontWeight.Normal),
-                        Font(resource = Res.font.ZenMaruGothic_Bold, weight = FontWeight.Bold),
+                        fonts =
+                            listOf(
+                                Font(resource = Res.font.ZenMaruGothic_Regular, weight = FontWeight.Normal),
+                                Font(resource = Res.font.ZenMaruGothic_Bold, weight = FontWeight.Bold),
+                            ),
                     ),
             ),
         shapes = littleDivaShapes,
