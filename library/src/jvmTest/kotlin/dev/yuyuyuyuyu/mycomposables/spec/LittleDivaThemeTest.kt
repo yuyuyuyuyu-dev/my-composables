@@ -63,7 +63,7 @@ class LittleDivaThemeTest {
 
     private companion object {
         const val SPECIMEN_WIDTH = 420
-        const val SPECIMEN_HEIGHT = 600
+        const val SPECIMEN_HEIGHT = 650
     }
 }
 
@@ -100,6 +100,10 @@ private fun ThemeSpecimen() {
                 FilterChip(selected = false, onClick = {}, label = { Text(text = "未選択") })
             }
             Row(horizontalArrangement = Arrangement.spacedBy(space = 8.dp)) {
+                FilterChip(selected = true, onClick = {}, label = { Text(text = "Selected") })
+                FilterChip(selected = false, onClick = {}, label = { Text(text = "Unselected") })
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(space = 8.dp)) {
                 Switch(checked = true, onCheckedChange = {})
                 Switch(checked = false, onCheckedChange = {})
                 Checkbox(checked = true, onCheckedChange = {})
@@ -107,7 +111,7 @@ private fun ThemeSpecimen() {
                     Icon(imageVector = Icons.Filled.Add, contentDescription = null)
                 }
             }
-            OutlinedTextField(value = "入力 Input", onValueChange = {}, label = { Text(text = "ラベル") })
+            OutlinedTextField(value = "入力 Input", onValueChange = {}, label = { Text(text = "ラベル Label") })
             Card {
                 Text(
                     text = "カードの中身 Card content",
