@@ -34,7 +34,7 @@ import kotlin.test.Test
 @OptIn(ExperimentalTestApi::class)
 class LittleDivaThemeTest {
     @Test
-    fun `should look the same as the approved light appearance`() =
+    fun `should look like Wonderland in the light theme`() =
         runDesktopComposeUiTest(width = SPECIMEN_WIDTH, height = SPECIMEN_HEIGHT) {
             // Arrange
             setContent {
@@ -44,11 +44,11 @@ class LittleDivaThemeTest {
             }
 
             // Assert
-            onRoot().captureRoboImage(filePath = "src/jvmTest/screenshots/LittleDivaTheme_light.png")
+            onRoot().captureRoboImage(filePath = "src/jvmTest/screenshots/LittleDivaTheme_wonderland.png")
         }
 
     @Test
-    fun `should look the same as the approved dark appearance`() =
+    fun `should look like the galaxy in the dark theme`() =
         runDesktopComposeUiTest(width = SPECIMEN_WIDTH, height = SPECIMEN_HEIGHT) {
             // Arrange
             setContent {
@@ -58,7 +58,7 @@ class LittleDivaThemeTest {
             }
 
             // Assert
-            onRoot().captureRoboImage(filePath = "src/jvmTest/screenshots/LittleDivaTheme_dark.png")
+            onRoot().captureRoboImage(filePath = "src/jvmTest/screenshots/LittleDivaTheme_galaxy.png")
         }
 
     private companion object {
