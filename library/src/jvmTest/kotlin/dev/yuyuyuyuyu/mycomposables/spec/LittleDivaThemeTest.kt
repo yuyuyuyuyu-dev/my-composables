@@ -63,7 +63,7 @@ class LittleDivaThemeTest {
 
     private companion object {
         const val SPECIMEN_WIDTH = 420
-        const val SPECIMEN_HEIGHT = 540
+        const val SPECIMEN_HEIGHT = 600
     }
 }
 
@@ -87,9 +87,15 @@ private fun ThemeSpecimen() {
                 Button(onClick = {}) { Text(text = "ボタン") }
                 FilledTonalButton(onClick = {}) { Text(text = "トーン") }
                 OutlinedButton(onClick = {}) { Text(text = "枠線") }
+                TextButton(onClick = {}) { Text(text = "テキスト") }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(space = 8.dp)) {
-                TextButton(onClick = {}) { Text(text = "テキスト") }
+                Button(onClick = {}) { Text(text = "Button") }
+                FilledTonalButton(onClick = {}) { Text(text = "Tonal") }
+                OutlinedButton(onClick = {}) { Text(text = "Outlined") }
+                TextButton(onClick = {}) { Text(text = "Text") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(space = 8.dp)) {
                 FilterChip(selected = true, onClick = {}, label = { Text(text = "選択中") })
                 FilterChip(selected = false, onClick = {}, label = { Text(text = "未選択") })
             }
