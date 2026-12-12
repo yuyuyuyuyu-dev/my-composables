@@ -42,7 +42,7 @@ fun App(
     var littleDivaThemeIsUsed by rememberSaveable { mutableStateOf(false) }
     val appliedTheme: @Composable (content: @Composable () -> Unit) -> Unit =
         if (littleDivaThemeIsUsed) {
-            { LittleDivaTheme(it) }
+            { LittleDivaTheme(content = it) }
         } else {
             theme
         }

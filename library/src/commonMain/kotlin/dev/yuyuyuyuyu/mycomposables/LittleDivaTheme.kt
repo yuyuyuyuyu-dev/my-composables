@@ -19,10 +19,12 @@ import org.jetbrains.compose.resources.Font
 
 @Suppress("unused")
 @Composable
-fun LittleDivaTheme(content: @Composable () -> Unit) {
-    val isDark = isSystemInDarkTheme()
+fun LittleDivaTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
     MaterialTheme(
-        colorScheme = if (isDark) littleDivaStarlitColorScheme else littleDivaWonderlandColorScheme,
+        colorScheme = if (darkTheme) littleDivaStarlitColorScheme else littleDivaWonderlandColorScheme,
         typography =
             littleDivaTypography(
                 headingFontFamily =
@@ -30,7 +32,7 @@ fun LittleDivaTheme(content: @Composable () -> Unit) {
                         fonts =
                             listOf(
                                 Font(
-                                    resource = if (isDark) Res.font.KaiseiDecol_Medium else Res.font.KiwiMaru_Medium,
+                                    resource = if (darkTheme) Res.font.KaiseiDecol_Medium else Res.font.KiwiMaru_Medium,
                                     weight = FontWeight.Medium,
                                 ),
                             ),

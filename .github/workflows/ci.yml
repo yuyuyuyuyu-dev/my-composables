@@ -94,7 +94,7 @@ jobs:
         include:
           - target: jvm
             os: ubuntu-latest
-            task: jvmTest
+            task: verifyRoborazziJvm
           - target: wasmJs
             os: ubuntu-latest
             task: wasmJsTest
@@ -118,7 +118,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: test-results-${{ matrix.target }}
-          path: "**/build/reports/tests/"
+          path: |
+            **/build/reports/tests/
+            **/build/outputs/roborazzi/
           retention-days: 7
   test-android:
     name: Test (android)

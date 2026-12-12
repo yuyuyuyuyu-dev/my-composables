@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.vanniktech.mavenPublish)
+    alias(libs.plugins.roborazzi)
 
     alias(libs.plugins.detekt)
     alias(libs.plugins.ktlint)
@@ -109,6 +110,7 @@ kotlin {
         }
         jvmTest.dependencies {
             implementation(compose.desktop.currentOs)
+            implementation(libs.roborazzi.composeDesktop)
         }
     }
 }
