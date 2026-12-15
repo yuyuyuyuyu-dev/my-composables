@@ -10,7 +10,7 @@ ktlintCli = "1.8.0"
 material3 = "1.13.0"
 mavenPublish = "0.37.0"
 navigation3 = "1.2.0"
-roborazzi = "1.81.0"
+roborazzi = "1.82.0"
 versionCatalogUpdate = "1.1.2"
 
 [libraries]
