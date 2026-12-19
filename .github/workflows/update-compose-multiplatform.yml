@@ -12,7 +12,7 @@ jobs:
     with:
       app-client-id: ${{ vars.PR_BOT_CLIENT_ID }}
       auto-merge: squash
-      auto-merge-update-types: minor,patch
+      auto-merge-update-types: major,minor,patch
       project-directories-to-update: |
         .
         example
