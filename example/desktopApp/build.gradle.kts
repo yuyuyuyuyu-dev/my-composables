@@ -14,6 +14,10 @@ detekt {
     buildUponDefaultConfig = true
 }
 
+tasks.named("detekt") {
+    dependsOn("detektMain")
+}
+
 ktlint {
     version = libs.versions.ktlintCli.get()
     filter {
