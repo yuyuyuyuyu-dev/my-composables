@@ -1,3 +1,4 @@
+import dev.detekt.gradle.Detekt
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -16,6 +17,18 @@ detekt {
     source.setFrom("src")
     config.setFrom(rootProject.files("config/detekt/detekt.yml"))
     buildUponDefaultConfig = true
+}
+
+tasks.withType<Detekt>().configureEach {
+    val buildPath =
+        layout.buildDirectory
+            .get()
+            .asFile.path + File.separator
+    exclude { it.file.path.startsWith(buildPath) }
+}
+
+tasks.named("detekt") {
+    dependsOn("detektMainJvm", "detektMainAndroid")
 }
 
 ktlint {
