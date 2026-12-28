@@ -57,6 +57,7 @@ fun MyScaffold(
         }
     },
     onSourceCodeButtonClick: (() -> Unit)? = null,
+    snackbarHost: @Composable () -> Unit = {},
     content: @Composable (innerPadding: PaddingValues) -> Unit,
 ) {
     val backStack = rememberNavBackStack(routeSavedStateConfiguration, MyScaffoldRoute.Main)
@@ -85,6 +86,7 @@ fun MyScaffold(
                 onSourceCodeButtonClick = onSourceCodeButtonClick,
             )
         },
+        snackbarHost = snackbarHost,
     ) { innerPadding ->
         NavDisplay(
             backStack = backStack,
