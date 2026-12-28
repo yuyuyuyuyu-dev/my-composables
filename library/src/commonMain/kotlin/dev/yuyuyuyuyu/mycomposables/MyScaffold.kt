@@ -21,6 +21,7 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import com.mikepenz.aboutlibraries.Libs
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
+import com.mikepenz.aboutlibraries.ui.compose.variant.LibraryBadges
 import dev.yuyuyuyuyu.mycomposables.generated.resources.Res
 import dev.yuyuyuyuyu.mycomposables.generated.resources.open_source_licenses
 import dev.yuyuyuyuyu.mycomposables.generated.resources.source_code
@@ -99,6 +100,7 @@ fun MyScaffold(
                                     .fillMaxSize()
                                     .testTag(MyScaffoldTestTags.OPEN_SOURCE_LICENSES_SCREEN),
                             contentPadding = innerPadding,
+                            badges = LibraryBadges(description = true),
                         )
                     }
                 },
