@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
 import com.mikepenz.aboutlibraries.Libs
+import com.mikepenz.aboutlibraries.entity.Library
 import dev.yuyuyuyuyu.mycomposables.MyScaffold
 import dev.yuyuyuyuyu.mycomposables.SimpleTopAppBarTestTags
 import kotlin.test.Test
@@ -67,5 +68,38 @@ class MyScaffoldTest {
 
             // Assert
             onNodeWithTag(SimpleTopAppBarTestTags.SOURCE_CODE_BUTTON).assertDoesNotExist()
+        }
+
+    @Test
+    fun `should display the description of a library on the open source licenses screen`() =
+        runComposeUiTest {
+            // Arrange
+            val librariesWithDescription =
+                Libs(
+                    libraries =
+                        listOf(
+                            Library(
+                                uniqueId = "com.example:library",
+                                artifactVersion = "1.0.0",
+                                name = "Library",
+                                description = "What the library is for",
+                                website = null,
+                                developers = emptyList(),
+                                organization = null,
+                                scm = null,
+                            ),
+                        ),
+                    licenses = emptySet(),
+                )
+            setContent {
+                MyScaffold(title = "title", libraries = librariesWithDescription) {}
+            }
+
+            // Act
+            onNodeWithTag(SimpleTopAppBarTestTags.MENU_BUTTON).performClick()
+            onNodeWithTag(SimpleTopAppBarTestTags.OPEN_SOURCE_LICENSES_BUTTON).performClick()
+
+            // Assert
+            onNodeWithText("What the library is for").assertIsDisplayed()
         }
 }
