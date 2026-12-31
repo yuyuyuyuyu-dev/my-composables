@@ -1,5 +1,14 @@
 package dev.yuyuyuyuyu.mycomposables.nonspec
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
@@ -10,6 +19,7 @@ import com.mikepenz.aboutlibraries.Libs
 import com.mikepenz.aboutlibraries.entity.Library
 import dev.yuyuyuyuyu.mycomposables.MyScaffold
 import dev.yuyuyuyuyu.mycomposables.SimpleTopAppBarTestTags
+import kotlinx.coroutines.launch
 import kotlin.test.Test
 import kotlin.test.assertTrue
 
@@ -101,5 +111,40 @@ class MyScaffoldTest {
 
             // Assert
             onNodeWithText("What the library is for").assertIsDisplayed()
+        }
+
+    @Test
+    fun `should keep displaying a snackbar after navigating to the open source licenses screen`() =
+        runComposeUiTest {
+            // Arrange
+            setContent {
+                val snackbarHostState = remember { SnackbarHostState() }
+                val coroutineScope = rememberCoroutineScope()
+                MyScaffold(
+                    title = "title",
+                    libraries = libraries,
+                    snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                ) { innerPadding ->
+                    Button(
+                        onClick = {
+                            coroutineScope.launch {
+                                snackbarHostState.showSnackbar(
+                                    message = "snackbar message",
+                                    duration = SnackbarDuration.Indefinite,
+                                )
+                            }
+                        },
+                        modifier = Modifier.padding(innerPadding),
+                    ) { Text("show snackbar") }
+                }
+            }
+            onNodeWithText("show snackbar").performClick()
+
+            // Act
+            onNodeWithTag(SimpleTopAppBarTestTags.MENU_BUTTON).performClick()
+            onNodeWithTag(SimpleTopAppBarTestTags.OPEN_SOURCE_LICENSES_BUTTON).performClick()
+
+            // Assert
+            onNodeWithText("snackbar message").assertIsDisplayed()
         }
 }

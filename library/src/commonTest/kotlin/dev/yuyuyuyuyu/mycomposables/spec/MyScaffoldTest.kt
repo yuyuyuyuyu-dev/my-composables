@@ -1,6 +1,14 @@
 package dev.yuyuyuyuyu.mycomposables.spec
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
@@ -14,6 +22,7 @@ import dev.yuyuyuyuyu.mycomposables.MyScaffoldTestTags
 import dev.yuyuyuyuyu.mycomposables.SimpleTopAppBarTestTags
 import dev.yuyuyuyuyu.mycomposables.generated.resources.Res
 import dev.yuyuyuyuyu.mycomposables.generated.resources.open_source_licenses
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import kotlin.test.Test
 
@@ -145,5 +154,38 @@ class MyScaffoldTest {
 
             // Assert
             onNodeWithText(openSourceLicensesTitle).assertIsDisplayed()
+        }
+
+    @Test
+    fun `should support snackbars`() =
+        runComposeUiTest {
+            // Arrange
+            setContent {
+                val snackbarHostState = remember { SnackbarHostState() }
+                val coroutineScope = rememberCoroutineScope()
+                MyScaffold(
+                    title = "title",
+                    libraries = libraries,
+                    snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+                ) { innerPadding ->
+                    Button(
+                        onClick = {
+                            coroutineScope.launch {
+                                snackbarHostState.showSnackbar(
+                                    message = "snackbar message",
+                                    duration = SnackbarDuration.Indefinite,
+                                )
+                            }
+                        },
+                        modifier = Modifier.padding(innerPadding),
+                    ) { Text("show snackbar") }
+                }
+            }
+
+            // Act
+            onNodeWithText("show snackbar").performClick()
+
+            // Assert
+            onNodeWithText("snackbar message").assertIsDisplayed()
         }
 }

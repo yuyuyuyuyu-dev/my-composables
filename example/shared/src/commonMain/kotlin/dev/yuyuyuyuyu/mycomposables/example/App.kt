@@ -8,13 +8,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -26,6 +31,7 @@ import dev.yuyuyuyuyu.mycomposables.LittleDivaTheme
 import dev.yuyuyuyuyu.mycomposables.MyMaterialTheme
 import dev.yuyuyuyuyu.mycomposables.MyScaffold
 import dev.yuyuyuyuyu.mycomposables.SimpleTopAppBar
+import kotlinx.coroutines.launch
 import mycomposablesexample.shared.generated.resources.Res
 
 // The theme is a parameter so that androidApp can also run the sample under
@@ -40,6 +46,8 @@ fun App(
     var sourceCodeEntryIsShown by rememberSaveable { mutableStateOf(true) }
     var lastClickedButton by rememberSaveable { mutableStateOf("none") }
     var littleDivaThemeIsUsed by rememberSaveable { mutableStateOf(false) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
     val appliedTheme: @Composable (content: @Composable () -> Unit) -> Unit =
         if (littleDivaThemeIsUsed) {
             { LittleDivaTheme(content = it) }
@@ -66,11 +74,15 @@ fun App(
                 } else {
                     null
                 },
+            snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         ) { innerPadding ->
             SampleContent(
                 lastClickedButton = lastClickedButton,
                 navigateBackIsPossible = navigateBackIsPossible,
                 onButtonClick = { lastClickedButton = it },
+                onShowSnackbarButtonClick = {
+                    coroutineScope.launch { snackbarHostState.showSnackbar(message = "Hello from a snackbar") }
+                },
                 modifier = Modifier.padding(innerPadding),
             ) {
                 Toggle(
@@ -99,6 +111,7 @@ private fun SampleContent(
     lastClickedButton: String,
     navigateBackIsPossible: Boolean,
     onButtonClick: (String) -> Unit,
+    onShowSnackbarButtonClick: () -> Unit,
     modifier: Modifier = Modifier,
     toggles: @Composable () -> Unit,
 ) {
@@ -114,6 +127,8 @@ private fun SampleContent(
         Text("Last clicked: $lastClickedButton", style = MaterialTheme.typography.bodyLarge)
 
         toggles()
+
+        Button(onClick = onShowSnackbarButtonClick) { Text("Show snackbar") }
 
         HorizontalDivider()
 
