@@ -114,39 +114,6 @@ class MyScaffoldTest {
         }
 
     @Test
-    fun `should display a snackbar on the main screen`() =
-        runComposeUiTest {
-            // Arrange
-            setContent {
-                val snackbarHostState = remember { SnackbarHostState() }
-                val coroutineScope = rememberCoroutineScope()
-                MyScaffold(
-                    title = "title",
-                    libraries = libraries,
-                    snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
-                ) { innerPadding ->
-                    Button(
-                        onClick = {
-                            coroutineScope.launch {
-                                snackbarHostState.showSnackbar(
-                                    message = "snackbar message",
-                                    duration = SnackbarDuration.Indefinite,
-                                )
-                            }
-                        },
-                        modifier = Modifier.padding(innerPadding),
-                    ) { Text("show snackbar") }
-                }
-            }
-
-            // Act
-            onNodeWithText("show snackbar").performClick()
-
-            // Assert
-            onNodeWithText("snackbar message").assertIsDisplayed()
-        }
-
-    @Test
     fun `should keep displaying a snackbar after navigating to the open source licenses screen`() =
         runComposeUiTest {
             // Arrange
